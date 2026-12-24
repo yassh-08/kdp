@@ -153,7 +153,8 @@ def _vectorize_and_rasterize(
         scaled_svg = re.sub(r"<svg\b[^>]*>", _rewrite_svg_tag, svg_text, count=1)
         opts = resvg.usvg.Options.default()
         tree = resvg.usvg.Tree.from_str(scaled_svg, opts)
-        png_bytes = resvg.render(tree, (1.0, 0.0, 0.0, 1.0, 0.0, 0.0))
+        # resvg 0.2.0 expects a row-major 2x3 affine matrix tuple: (sx, kx, tx, ky, sy, ty)
+        png_bytes = resvg.render(tree, (1.0, 0.0, 0.0, 0.0, 1.0, 0.0))
 
         with Image.open(io.BytesIO(png_bytes)) as rendered:
             rgba = rendered.convert("RGBA")
