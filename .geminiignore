@@ -1,0 +1,22 @@
+# FinOps Context Guard — keeps heavy binaries, exports, and secrets out of AI context.
+# IMPORTANT: Keep 01_BOOKS/*/00_prompts/ VISIBLE to agents.
+
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+ref-amzon/
+00_SHARED_ASSETS/
+books/*/
+01_BOOKS/*/01_refs/
+01_BOOKS/*/02_pages_raw/
+01_BOOKS/*/03_final_export/
+01_BOOKS/*/04_api_generated/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.pdf
+*.psd
+*.svg
+*.log

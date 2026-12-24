@@ -1,0 +1,21 @@
+{
+  "slug": "BOOK01_cozy_botanical_nooks",
+  "track": "coloring_book",
+  "series": "Cozy Botanical & Cottagecore Series",
+  "series_number": 1,
+  "title": "Cozy Botanical Nooks",
+  "subtitle": "50 Bold and Easy Cottagecore Coloring Pages of Greenhouses, Tea Corners, and Garden Rooms",
+  "author": "[YOUR PEN NAME]",
+  "language": "en-US",
+  "trim": "8.5x8.5",
+  "bleed": false,
+  "page_count": 104,
+  "paper": "white",
+  "list_price_usd": 9.99,
+  "spine_width_in": 0.2342,
+  "cover_size_in": [17.4842, 8.75],
+  "allow_spine_text": false,
+  "ai_generated_images": true,
+  "low_content": false,
+  "reading_age": "adults-teens-seniors"
+}

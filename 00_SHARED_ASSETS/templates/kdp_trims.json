@@ -1,0 +1,71 @@
+{
+  "verified_date": "2026-12-24",
+  "bleed_in": 0.125,
+  "barcode_zone": {
+    "width_in": 2.0,
+    "height_in": 1.2,
+    "inset_from_trim_and_spine_in": 0.25
+  },
+  "spine_multipliers_in_per_page": {
+    "white": 0.002252,
+    "cream": 0.0025,
+    "standard_color": 0.002252,
+    "premium_color": 0.002347,
+    "groundwood": 0.00235
+  },
+  "spine_text_min_pages": 79,
+  "min_line_width_pt": 0.75,
+  "min_effective_dpi": 300,
+  "recommended_bw_dpi": 600,
+  "trims": {
+    "8.5x8.5": {
+      "width_in": 8.5,
+      "height_in": 8.5,
+      "bleed_width_in": 8.625,
+      "bleed_height_in": 8.75,
+      "bleed_px_300dpi": [2588, 2625],
+      "no_bleed_px_600dpi": [5100, 5100],
+      "art_safe_margin_in": 0.5,
+      "storybook_outer_safe_in": 0.375,
+      "storybook_gutter_safe_in": 0.5
+    },
+    "8.5x11": {
+      "width_in": 8.5,
+      "height_in": 11.0,
+      "bleed_width_in": 8.625,
+      "bleed_height_in": 11.25,
+      "bleed_px_300dpi": [2588, 3375],
+      "no_bleed_px_600dpi": [5100, 6600],
+      "art_safe_margin_in": 0.5,
+      "storybook_outer_safe_in": 0.375,
+      "storybook_gutter_safe_in": 0.5
+    },
+    "11x8.5": {
+      "width_in": 11.0,
+      "height_in": 8.5,
+      "bleed_width_in": 11.125,
+      "bleed_height_in": 8.75,
+      "bleed_px_300dpi": [3338, 2625],
+      "no_bleed_px_600dpi": [6600, 5100],
+      "art_safe_margin_in": 0.5,
+      "storybook_outer_safe_in": 0.375,
+      "storybook_gutter_safe_in": 0.5
+    }
+  },
+  "tracks": {
+    "coloring_book": {
+      "min_pages": 24,
+      "max_flat_cost_pages_us_au": 108,
+      "recommended_pages": [84, 108],
+      "default_paper": "white",
+      "single_sided_recto": true
+    },
+    "childrens_storybook": {
+      "min_pages": 24,
+      "max_flat_recommended_pages": 40,
+      "recommended_pages": [24, 36],
+      "default_paper": "premium_color",
+      "single_sided_recto": false
+    }
+  }
+}

@@ -22,6 +22,8 @@ SPINE_MULTIPLIERS: Dict[str, float] = {
     "cream": 0.0025,
     "groundwood": 0.00235,
     "color_premium": 0.002347,
+    "premium_color": 0.002347,
+    "standard_color": 0.002252,
 }
 
 # Supported large-trim coloring book sizes (inches)
