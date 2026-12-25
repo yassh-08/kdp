@@ -188,7 +188,11 @@ def calculate_specs(trim: str, pages: int, paper: str, bleed: bool) -> dict:
     }
 
 
-def export_batch_manifest(book_slug: str, books_root: Path = BOOKS_ROOT) -> Path:
+def export_batch_manifest(
+    book_slug: str,
+    style_anchor: Optional[str] = None,
+    books_root: Path = BOOKS_ROOT,
+) -> Path:
     """Parse prompt_pack.md page prompts into a resumable Mode B batch_manifest.json."""
     book_dir = books_root / book_slug
     pack_path = book_dir / "00_prompts" / "prompt_pack.md"
@@ -196,8 +200,6 @@ def export_batch_manifest(book_slug: str, books_root: Path = BOOKS_ROOT) -> Path
     spec = json.loads(spec_path.read_text(encoding="utf-8"))
     text = pack_path.read_text(encoding="utf-8")
 
-    # Match headings like: ### page_01 — Sunlit Cottage Greenhouse
-    # followed by a fenced code block containing the prompt prose
     pattern = re.compile(
         r"###\s+(page_\d+)\b[^\n]*\n+```(?:text)?\n(.*?)```",
         re.DOTALL,
@@ -209,7 +211,7 @@ def export_batch_manifest(book_slug: str, books_root: Path = BOOKS_ROOT) -> Path
         page_id = m.group(1)
         prompt = " ".join(m.group(2).strip().split())
         if page_id == "page_01":
-            # Phase 2 calibration: 2 seeds for page_01
+            # Phase 2 calibration: 2 seeds for page_01 (kept without ref_images so Drive-Batch skips completed files)
             for seed in (42, 108):
                 jobs.append(
                     {
@@ -233,7 +235,7 @@ def export_batch_manifest(book_slug: str, books_root: Path = BOOKS_ROOT) -> Path
                     "height": height,
                     "steps": 16,
                     "seed": 42,
-                    "ref_images": [],
+                    "ref_images": [style_anchor] if style_anchor else [],
                 }
             )
 
@@ -337,7 +339,14 @@ def build_storybook_interior_pdf(
     }
 
 
-def build_interior(book_slug: str, track: str, dpi: int = 600, books_root: Path = BOOKS_ROOT) -> dict:
+def build_interior(
+    book_slug: str,
+    track: str,
+    dpi: int = 600,
+    thicken_px: int = 0,
+    despeckle_sqmm: float = 0.05,
+    books_root: Path = BOOKS_ROOT,
+) -> dict:
     book_dir = books_root / book_slug
     spec = json.loads((book_dir / "00_prompts" / "book_spec.json").read_text(encoding="utf-8"))
     out_pdf = book_dir / "03_final_export" / "interior.pdf"
@@ -363,6 +372,8 @@ def build_interior(book_slug: str, track: str, dpi: int = 600, books_root: Path 
             trim=spec.get("trim", "8.5x8.5"),
             dpi=dpi,
             threshold_mode="otsu",
+            despeckle_sqmm=despeckle_sqmm,
+            thicken_px=thicken_px,
             vectorize=True,
         )
 
@@ -399,11 +410,14 @@ def main() -> None:
 
     p_exp = sub.add_parser("export-batch")
     p_exp.add_argument("--book", required=True)
+    p_exp.add_argument("--style-anchor", default=None, help="Ref filename in Drive/inputs/ for page_02..page_50")
 
     p_int = sub.add_parser("build-interior")
     p_int.add_argument("--book", required=True)
     p_int.add_argument("--track", required=True, choices=["coloring_book", "childrens_storybook"])
     p_int.add_argument("--dpi", default=600, type=int)
+    p_int.add_argument("--thicken-px", default=0, type=int)
+    p_int.add_argument("--despeckle-sqmm", default=0.05, type=float)
 
     p_cov = sub.add_parser("build-cover")
     p_cov.add_argument("--book", required=True)
@@ -433,10 +447,21 @@ def main() -> None:
     elif args.cmd == "calc":
         print(json.dumps(calculate_specs(args.trim, args.pages, args.paper, args.bleed), indent=2))
     elif args.cmd == "export-batch":
-        p = export_batch_manifest(args.book)
-        print(json.dumps({"manifest": str(p)}, indent=2))
+        p = export_batch_manifest(args.book, style_anchor=args.style_anchor)
+        print(json.dumps({"manifest": str(p), "style_anchor": args.style_anchor}, indent=2))
     elif args.cmd == "build-interior":
-        print(json.dumps(build_interior(args.book, args.track, dpi=args.dpi), indent=2))
+        print(
+            json.dumps(
+                build_interior(
+                    args.book,
+                    args.track,
+                    dpi=args.dpi,
+                    thicken_px=args.thicken_px,
+                    despeckle_sqmm=args.despeckle_sqmm,
+                ),
+                indent=2,
+            )
+        )
     elif args.cmd == "build-cover":
         book_dir = BOOKS_ROOT / args.book
         spec = json.loads((book_dir / "00_prompts" / "book_spec.json").read_text(encoding="utf-8"))

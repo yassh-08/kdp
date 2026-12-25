@@ -1,0 +1,3 @@
+file,model,prompt,seed,decision,reason
+page_01_s42.jpg,black-forest-labs/flux-3-image-klein,"Sunlit Glasshouse Potting Bench (page_01)",42,reject,"Middle terracotta pot awkwardly stacked directly on top of another pot; otherwise clean rounded frame and charming props."
+page_01_s108.jpg,black-forest-labs/flux-3-image-klein,"Sunlit Glasshouse Potting Bench (page_01)",108,keep,"Clean balanced composition, 3 aligned pots, cute frog in saucer, crisp rounded border with overlapping ivy, zero text/watermarks. Locked as Series 1 style anchor."

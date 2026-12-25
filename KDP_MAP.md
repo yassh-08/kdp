@@ -17,7 +17,7 @@
 ## Active Books Tracker
 | Slug | Track | Trim / Pages | Lang | Phase | Spend | Notes |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `BOOK01_cozy_botanical_nooks` | `coloring_book` | `8.5x8.5` / `104 pp` | `en-US` | Phase 1 ready -> Phase 2 Style Lock | `$0.00` | 50 Cozy Botanical & Cottagecore scenes + rounded frame |
+| `BOOK01_cozy_botanical_nooks` | `coloring_book` | `8.5x8.5` / `104 pp` | `en-US` | Phase 2 locked -> Phase 3 batch ready | `$0.00` | `page_01_s108` anchor locked; `page_02..50` manifest ready |
 | `001-ocean-bold-easy` (legacy prototype) | `coloring_book` | `8.5x8.5` / `104 pp` | `en-US` | 5-image smoke test archived | `$0.00` | In `books/` (superseded by richer Cozy style) |
 
 ## Quick Commands (PowerShell 5.1)
