@@ -1,10 +1,10 @@
 {
   "status": "running",
   "total_pages": 50,
-  "completed_count": 7,
-  "current_page": "page_07",
-  "last_event": "saved page_07.png (7/50)",
-  "consecutive_503": 0,
+  "completed_count": 9,
+  "current_page": "page_10",
+  "last_event": "503 on page_10 \u2014 waiting 120s (2/200)",
+  "consecutive_503": 2,
   "completed_pages": [
     "page_01",
     "page_02",
@@ -12,8 +12,10 @@
     "page_04",
     "page_05",
     "page_06",
-    "page_07"
+    "page_07",
+    "page_08",
+    "page_09"
   ],
   "failed_pages": [],
-  "updated_at": "2026-12-25T14:27:26.280395+00:00"
+  "updated_at": "2026-12-25T16:36:36.854185+00:00"
 }
