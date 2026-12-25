@@ -245,3 +245,21 @@ def test_build_cover_exact_dimensions_for_104_pages(tmp_path: Path) -> None:
         # Verify cover fonts are embedded too
         qa = audit_pdf(out_cover, trim=trim)
         assert qa["unembedded_fonts"] == []
+
+
+def test_clean_lineart_strip_color_removes_tinted_fills_and_keeps_black_ink(tmp_path: Path) -> None:
+    src = tmp_path / "tinted.png"
+    dst = tmp_path / "stripped.png"
+    im = Image.new("RGB", (1024, 1024), (255, 255, 255))
+    draw = ImageDraw.Draw(im)
+    # Yellow fill inside half a circle + dark amber box + light gray wash box
+    draw.pieslice([200, 200, 824, 824], start=0, end=180, fill=(245, 210, 90))
+    draw.rectangle([120, 120, 420, 320], fill=(150, 85, 30))
+    draw.rectangle([580, 120, 880, 320], fill=(185, 185, 185))
+    # Thick neutral black circle outline
+    draw.ellipse([200, 200, 824, 824], outline=(0, 0, 0), width=14)
+    im.save(src)
+
+    info = clean_single_image(src, dst, trim="8.5x8.5", dpi=300, strip_color=True, vectorize=False)
+    assert info["gray_pct"] == 0.0
+    assert 0.5 < info["ink_pct"] < 8.0, f"Unexpected ink_pct after strip_color: {info['ink_pct']}%"

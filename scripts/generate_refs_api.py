@@ -41,16 +41,27 @@ def _encode_ref(path: Path) -> dict:
     }
 
 
-def _extract_image_bytes(interaction) -> bytes:
-    out_img = getattr(interaction, "output_image", None)
+def _extract_image_bytes(response) -> bytes:
+    for cand in getattr(response, "candidates", []) or []:
+        content = getattr(cand, "content", None)
+        for part in getattr(content, "parts", []) or []:
+            inline = getattr(part, "inline_data", None)
+            data = getattr(inline, "data", None) if inline is not None else None
+            if data:
+                if isinstance(data, (bytes, bytearray)):
+                    return bytes(data)
+                return base64.b64decode(data)
+    out_img = getattr(response, "output_image", None)
     if out_img is not None and getattr(out_img, "data", None):
-        return base64.b64decode(out_img.data)
-    for step in getattr(interaction, "steps", []) or []:
+        raw = out_img.data
+        return bytes(raw) if isinstance(raw, (bytes, bytearray)) else base64.b64decode(raw)
+    for step in getattr(response, "steps", []) or []:
         if getattr(step, "type", "") == "model_output":
             for item in getattr(step, "content", []) or []:
                 if getattr(item, "type", "") == "image" and getattr(item, "data", None):
-                    return base64.b64decode(item.data)
-    raise RuntimeError("No image bytes found in Gemini interaction response.")
+                    raw = item.data
+                    return bytes(raw) if isinstance(raw, (bytes, bytearray)) else base64.b64decode(raw)
+    raise RuntimeError("No image bytes found in Gemini response.")
 
 
 def _run_jobs(
@@ -59,6 +70,7 @@ def _run_jobs(
     confirm: bool,
     dry_run: bool,
     max_cost: float,
+    model_id: str = MODEL_ID,
     books_root: Path = REPO_ROOT / "01_BOOKS",
 ) -> int:
     total_count = 0
@@ -78,7 +90,7 @@ def _run_jobs(
     allowed = budget.check_and_confirm_paid_spend(
         est_usd=total_usd,
         item=f"{book} ({len(jobs)} jobs)",
-        provider=MODEL_ID,
+        provider=model_id,
         count=total_count,
         resolution=jobs[0].get("resolution", "2K").upper() if jobs else "2K",
         confirm=confirm,
@@ -94,13 +106,15 @@ def _run_jobs(
         load_dotenv(REPO_ROOT / ".env")
     except ImportError:
         pass
-    api_key = os.environ.get("GEMINI_API_KEY", "")
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise ValueError("Missing GEMINI_API_KEY in OS env or .env")
 
+    from PIL import Image
     from google import genai  # deferred import for zero-cost dry-runs
+    from google.genai import types
 
-    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": 300_000})
+    client = genai.Client(api_key=api_key, http_options={"api_version": "v1beta", "timeout": 60_000})
     out_dir = books_root / book / "04_api_generated" / "images"
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -113,32 +127,35 @@ def _run_jobs(
         count = int(j.get("count", 1))
         base_out = str(j.get("out") or f"nb3_{j_idx:02d}")
 
-        payload = (
-            prompt
-            if not refs
-            else [*[_encode_ref(rp) for rp in refs], {"type": "text", "text": prompt}]
+        ref_images = []
+        for rp in refs:
+            with Image.open(rp) as rim:
+                ref_images.append(rim.convert("RGB").copy())
+        contents = [*ref_images, prompt] if ref_images else prompt
+
+        cfg = types.GenerateContentConfig(
+            response_modalities=["IMAGE"],
+            image_config=types.ImageConfig(aspect_ratio=aspect, image_size=res),
+            thinking_config=types.ThinkingConfig(thinking_level=thinking.upper()),
         )
         for c_idx in range(count):
-            interaction = client.interactions.create(
-                model=MODEL_ID,
-                input=payload,
-                response_modalities=["image"],
-                generation_config={"thinking_level": thinking},
-                response_format={
-                    "type": "image",
-                    "mime_type": "image/png",
-                    "aspect_ratio": aspect,
-                    "image_size": res,
-                },
-            )
-            img_bytes = _extract_image_bytes(interaction)
+            print(f"Calling {model_id} ({res}, {aspect}) for {base_out}...", flush=True)
+            try:
+                response = client.models.generate_content(
+                    model=model_id,
+                    contents=contents,
+                    config=cfg,
+                )
+            except Exception as exc:
+                raise RuntimeError(budget.redact_secret(str(exc), api_key)) from None
+            img_bytes = _extract_image_bytes(response)
             suffix = f"_{c_idx + 1}" if count > 1 else ""
             out_path = out_dir / f"{Path(base_out).stem}{suffix}.png"
             out_path.write_bytes(img_bytes)
             sidecar = {
                 "timestamp": datetime.now(timezone.utc).isoformat(),
                 "book": book,
-                "model": MODEL_ID,
+                "model": model_id,
                 "aspect": aspect,
                 "resolution": res,
                 "thinking_level": thinking,
@@ -151,7 +168,7 @@ def _run_jobs(
                 {
                     "book": book,
                     "media_type": "image",
-                    "model": MODEL_ID,
+                    "model": model_id,
                     "provider": "gemini_api_paid",
                     "item": out_path.stem,
                     "count": 1,
@@ -161,7 +178,7 @@ def _run_jobs(
                     "outputs": [str(out_path)],
                 }
             )
-            print(f"Saved: {out_path}")
+            print(f"Saved: {out_path}", flush=True)
     return 0
 
 
@@ -174,6 +191,7 @@ def main() -> None:
     parser.add_argument("--aspect", default="1:1", choices=VALID_ASPECTS)
     parser.add_argument("--resolution", default="2K", choices=VALID_RESOLUTIONS)
     parser.add_argument("--thinking-level", default="minimal", choices=VALID_THINKING)
+    parser.add_argument("--model", default=MODEL_ID)
     parser.add_argument("--ref", action="append", default=[], type=Path)
     parser.add_argument("--count", type=int, default=1)
     parser.add_argument("--max-cost", type=float, default=budget.DEFAULT_MAX_COST_USD)
@@ -198,7 +216,16 @@ def main() -> None:
             }
         ]
 
-    sys.exit(_run_jobs(jobs, book=args.book, confirm=args.confirm, dry_run=args.dry_run, max_cost=args.max_cost))
+    sys.exit(
+        _run_jobs(
+            jobs,
+            book=args.book,
+            confirm=args.confirm,
+            dry_run=args.dry_run,
+            max_cost=args.max_cost,
+            model_id=args.model,
+        )
+    )
 
 
 if __name__ == "__main__":

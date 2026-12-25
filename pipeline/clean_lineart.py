@@ -29,26 +29,50 @@ except ImportError:
 Image.MAX_IMAGE_PIXELS = None
 
 
-def _open_as_grayscale_array(src_path: Path) -> np.ndarray:
-    """Open image, honor EXIF orientation, flatten alpha on white, and return uint8 grayscale."""
+def _open_as_grayscale_array(
+    src_path: Path,
+    strip_color: bool = False,
+    color_chroma_thresh: int = 22,
+) -> np.ndarray:
+    """Open image, honor EXIF orientation, flatten alpha on white, and return uint8 grayscale.
+
+    When strip_color=True, strongly tinted non-black pixels (watercolor washes, warm tints)
+    are cleared to pure white (#FFFFFF) before grayscale conversion so dark neutral marker
+    outlines survive cleanly without turning fills into solid black blobs.
+    """
     with Image.open(src_path) as im:
         im = ImageOps.exif_transpose(im)
         if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
             rgba = im.convert("RGBA")
             bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
-            flat = Image.alpha_composite(bg, rgba).convert("L")
-        elif im.mode == "1":
-            flat = im.convert("L")
+            rgb_im = Image.alpha_composite(bg, rgba).convert("RGB")
         else:
-            flat = im.convert("L")
-        return np.array(flat, dtype=np.uint8)
+            rgb_im = im.convert("RGB")
+
+        if strip_color:
+            rgb = np.array(rgb_im, dtype=np.uint8)
+            max_c = rgb.max(axis=2)
+            min_c = rgb.min(axis=2)
+            chroma = max_c - min_c
+            color_mask = (chroma >= color_chroma_thresh) & (max_c >= 55)
+            rgb[color_mask] = 255
+            return np.array(Image.fromarray(rgb, mode="RGB").convert("L"), dtype=np.uint8)
+
+        return np.array(rgb_im.convert("L"), dtype=np.uint8)
 
 
-def _binarize(gray: np.ndarray, mode: str, fixed_cutoff: int) -> np.ndarray:
+def _binarize(
+    gray: np.ndarray,
+    mode: str,
+    fixed_cutoff: int,
+    max_otsu_cutoff: Optional[int] = None,
+) -> np.ndarray:
     """Return uint8 binary array strictly in {0, 255} (0=black ink, 255=white paper)."""
     if mode == "otsu":
         blurred = cv2.GaussianBlur(gray, (3, 3), 0)
-        _, bw = cv2.threshold(blurred, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
+        otsu_t, bw = cv2.threshold(blurred, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)
+        if max_otsu_cutoff is not None and otsu_t > max_otsu_cutoff:
+            _, bw = cv2.threshold(blurred, max_otsu_cutoff, 255, cv2.THRESH_BINARY)
         return bw.astype(np.uint8)
     if mode == "sauvola":
         # Window size must be odd and smaller than the shortest image dimension
@@ -189,9 +213,15 @@ def clean_single_image(
     crop_watermark_margin: float = 0.0,
     safe_margin_in: float = ART_SAFE_MARGIN_IN,
     tight_crop: bool = True,
+    strip_color: bool = False,
+    color_chroma_thresh: int = 22,
 ) -> dict:
     """Clean one coloring page image and write a pure 1-bit trim-sized PNG at target DPI."""
-    gray = _open_as_grayscale_array(src_path)
+    gray = _open_as_grayscale_array(
+        src_path,
+        strip_color=strip_color,
+        color_chroma_thresh=color_chroma_thresh,
+    )
     src_h, src_w = gray.shape
 
     # Optional edge trim (e.g., 0.04 strips faint corner sparkles near borders)
@@ -201,7 +231,12 @@ def clean_single_image(
         if src_h - 2 * mh > 10 and src_w - 2 * mw > 10:
             gray = gray[mh : src_h - mh, mw : src_w - mw]
 
-    bw = _binarize(gray, threshold_mode, fixed_cutoff)
+    bw = _binarize(
+        gray,
+        threshold_mode,
+        fixed_cutoff,
+        max_otsu_cutoff=150 if strip_color else None,
+    )
 
     # Scale despeckle threshold proportionally to source DPI against art box
     art_w_in, art_h_in = get_art_box_in(trim, safe_margin_in)
@@ -286,6 +321,8 @@ def main() -> None:
     parser.add_argument("--save-svg", action="store_true")
     parser.add_argument("--crop-watermark-margin", default=0.0, type=float)
     parser.add_argument("--no-tight-crop", dest="tight_crop", action="store_false", default=True)
+    parser.add_argument("--strip-color", action="store_true", help="Strip tinted non-black watercolor fills to white")
+    parser.add_argument("--color-chroma-thresh", default=22, type=int, help="Min RGB channel spread to strip as color")
     args = parser.parse_args()
 
     exts = {".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff"}
@@ -314,6 +351,8 @@ def main() -> None:
             save_svg=args.save_svg,
             crop_watermark_margin=args.crop_watermark_margin,
             tight_crop=args.tight_crop,
+            strip_color=args.strip_color,
+            color_chroma_thresh=args.color_chroma_thresh,
         )
         results.append(info)
 

@@ -1,0 +1,259 @@
+{
+  "book": "BOOK01_cozy_botanical_nooks",
+  "track": "coloring_book",
+  "model": "black-forest-labs/flux-3-image-klein",
+  "model_revision": "3b767ff9b5261d71645e2ec49d87d298d955238d",
+  "total_jobs": 25,
+  "jobs": [
+    {
+      "page_id": "page_02",
+      "output_filename": "page_02_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed cottage garden scene enclosed inside a neat thick rounded square border with one small daisy overlapping the bottom right corner. Exterior corner of a wooden garden shed with a chunky wooden wheelbarrow planted with rosemary sprigs, basil leaves, and daisies resting solidly on stone pavers. Three stacked ceramic planters beside the shed wall, a wooden ladder leaning firmly against the wall, a hanging lantern on a bracket, one watering pitcher on the ground, gardening gloves hung neatly on a wooden peg, a small crate of round citrus fruit, and a wooden bird feeder on a post. Smooth clean surfaces with zero frogs and zero floating objects. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_06",
+      "output_filename": "page_06_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed cottage garden scene enclosed inside a neat thick rounded square border with tiny petals overlapping the bottom right corner. A wide wooden window ledge inside a potting shed, straight-on view looking out at puffy simple clouds in an open sky. Lined along the ledge are wooden seedling trays with sprouting baby plants, a plump scoop resting in an open soil bag, two tiny watering cans, blank wooden plant stakes, three simple clear glass jars with large hollow round beans, a small pair of rounded shears, and dried herb bundles tied with twine hanging from a rod above. Zero frogs, zero animals, zero extra tables. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_07",
+      "output_filename": "page_07_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed cottage garden scene enclosed inside a neat thick rounded square border with a tiny leaf sprig overlapping the top right corner. A calm wooden bench against a slatted garden screen displaying a chunky cloud-pruned bonsai tree in a wide shallow ceramic dish, three nested decorative plant pots, a small ceramic watering pot, tiny pruning scissors, a folded plain linen cloth, a shallow bowl of large smooth pebbles, a stone garden lantern, and flat wooden stepping stones on the ground below. Zero kitchen utensils, zero whisks, zero frogs. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_09",
+      "output_filename": "page_09_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed botanical nook scene enclosed inside a neat thick rounded square border with an orchid blossom overlapping the top left corner. A bright sunroom corner with a round iron-legged bistro table holding two chunky blooming orchids in decorative ceramic pots, a small water pitcher, an open blank sketchbook with two pencils resting neatly on top, and a lace-edged doily. Tall potted palm plants behind the table, a scalloped window blind, a hanging macrame planter from the ceiling, and simple diamond floor tiles below. Zero frogs, zero animals, zero overlapping merged items. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_10",
+      "output_filename": "page_10_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed botanical attic scene enclosed inside a neat thick rounded square border with tiny flower sprigs overlapping the top right corner. A snug wooden loft under a sloped paneled ceiling featuring bundles of chunky herbs and rounded flowers drying upside down on a twine rope above a wide wooden worktable. On the table sit three smooth ceramic vases, blank ribbon spools, woven storage baskets, clean rounded glass bottles, scissors, and a small potted fern. A round dormer window behind the table shows simple rolling hills and puffy clouds. Zero frogs, zero animals, zero garden hoses. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_12",
+      "output_filename": "page_12_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed cottage tea scene enclosed inside a neat thick rounded square border with a small teacup flower overlapping the bottom right corner. A two-tier rolling wooden tea cart holding a plump simple teapot with large clean leaf motifs, two stacked smooth teacups with saucers, a honey jar with dipper, a plate holding two chunky scones and a few large plump hollow white berries, and a clear vase with big simple daisies. The lower shelf holds folded plain linen napkins and a basket of smooth round fruit. A simple oval braided rug rests beside the cart. Zero tiny dense floral specks, zero dark filled berries. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_13",
+      "output_filename": "page_13_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed cottage pantry scene enclosed inside a neat thick rounded square border with berry leaves overlapping the top right corner. A neat pantry wall with three horizontal wooden shelves packed with plump fabric-topped jam jars featuring simple single fruit icons, smooth woven storage baskets, stacked ceramic bowls, two glass honey jars, and braided garlic bulbs hanging neatly from pegs. On the tiled floor below sit a small wooden step stool, a potted herb plant, and a wooden crate holding round apples and pears. Zero frogs, zero garden hoses, zero greenhouse frames. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_14",
+      "output_filename": "page_14_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed cottage kitchen scene enclosed inside a neat thick rounded square border with sage leaves overlapping the bottom left corner. A rounded retro cottage stove corner with closed solid oven doors featuring simple rectangular panels, no glass window, and nothing visible inside the oven. On top of the stove sit a plump soup pot with curly steam lines and a whistling kettle. Above is a wall rail holding chunky skillets, an oven mitt, and wooden spoons. Beside the stove are open spice shelves with plump blank jars, a simple braided floor mat, a wooden stool with a potted herb, and a vase of big daisies. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_16",
+      "output_filename": "page_16_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed cottage kitchen scene enclosed inside a neat thick rounded square border with a small blossom overlapping the top right corner. A straight wooden kitchen countertop against a tiled backsplash beneath a window with a scalloped curtain. On the counter sit a wide ceramic bowl of smooth lemons and oranges, two tall curved bottles with single leaf icons, a ceramic mortar and pestle, a round loaf of crusty bread on a cutting board, a small cheese wheel, a potted olive branch tree, and neat wooden canisters. A plain linen apron hangs on a wall peg. Zero frogs, zero flower pots filled with bread, zero garden hoses. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_17",
+      "output_filename": "page_17_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed cottage tea shelf scene enclosed inside a neat thick rounded square border with simple chamomile flowers overlapping the bottom right corner. A wooden tea-making counter lined with six large simple corked glass jars holding a few chunky whole daisy flowers, large mint leaves, and thick cinnamon sticks. In front sits a round wooden tray holding a simple clear glass teapot with no metal mesh infuser, two plump ceramic mugs, a small honey pot, and a wooden scoop. Above hang three chunky bundles of dried herb sprigs tied with bows. Zero tiny seed specks, zero fine wire mesh. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_19",
+      "output_filename": "page_19_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed cottage porch scene enclosed inside a neat thick rounded square border with mint leaves overlapping the top left corner. A wooden porch table draped with a simple scalloped runner holding one large clear glass pitcher with round lemon slices and mint leaves, three mason jars with striped straws, a ceramic plate of chunky round cookies, a basket of plump hollow white berries, and a mason-jar bouquet of big daisies. Overhead hangs a small porch lantern beside leafy vines climbing the wooden porch post. Zero frogs, zero seed packets, zero garden hoses. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_20",
+      "output_filename": "page_20_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed cottage coffee nook scene enclosed inside a neat thick rounded square border with rounded leaves overlapping the top right corner. A compact coffee corner on a wooden counter featuring a chunky retro espresso machine with simple round buttons, a sugar bowl, a small milk jug, a ceramic plate holding two fluffy croissants, and a glass jar of large beans. Above is a floating wooden shelf holding three potted trailing plants with two ceramic mugs hanging from hooks underneath. A small round wooden stool sits tucked below the counter. Zero frogs, zero animals, zero garden hoses. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_22",
+      "output_filename": "page_22_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed sunroom corner scene enclosed inside a neat thick rounded square border with small fern fronds overlapping the bottom right corner. A peaceful sunroom featuring a chunky curved hanging chair with simple wide slat ribs (no dense crisscross mesh), filled with three fluffy round pillows and a smooth folded blanket. Beside it sits a low wooden side table with an open blank book and plump teapot. Four tall potted leafy plants frame arched windowpanes behind the chair. Below rests a clean smooth oval rug with wide concentric rings and a basket of rolled blankets. Zero fine cross-hatching, zero speckled noise. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_25",
+      "output_filename": "page_25_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed attic study scene enclosed inside a neat thick rounded square border with tiny petals overlapping the bottom left corner. A cozy attic room with a solid paneled wooden attic wall behind the desk featuring no sun and no clouds drawn on the wall. Only the sloped ceiling skylight window displays puffy simple clouds and tiny stars outside. Below sits a wooden desk holding an open blank journal, a glass vase of wildflowers, a pencil cup, and a rounded desk lamp. A cushioned chair faces the desk beside a tall corner fern, hanging botanical wall pennants, and a basket of yarn balls. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_27",
+      "output_filename": "page_27_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed craft table scene enclosed inside a neat thick rounded square border with a small daisy overlapping the bottom right corner. A sunny botanical craft table holding a chunky wooden flower press lying flat on the surface, open blank scrapbook pages, three scattered flat blossoms, a glass jar of paintbrushes, rounded scissors, a separate plain round ball of twine with zero leaves growing from the twine, and a magnifying glass. On the plain wall behind hang two framed leaf silhouettes and one small potted hanging planter. A cushioned stool sits tucked beneath the table. Zero floating clips, zero extra gadgets. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_28",
+      "output_filename": "page_28_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed cottage hearth scene enclosed inside a neat thick rounded square border with smooth leaf sprigs overlapping the top left corner. A cozy cottage sitting nook beside a rounded stone fireplace neatly stacked with clean smooth logs inside an unshaded opening. Across the wooden mantel sit three chunky pillar candles and trailing ivy. Above hangs a round framed mirror. Beside the hearth are a plump smooth armchair with matching footstool (simple bold outlines, zero tiny flower specks), a clean smooth oval rug with wide concentric rings, a side table with a teacup and closed blank book, and a tall potted fig plant. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_29",
+      "output_filename": "page_29_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed treehouse deck scene enclosed inside a neat thick rounded square border with oak leaves overlapping the top right corner. A whimsical wooden treehouse deck framed by curved tree branches and big simple leafy clusters, overlooking puffy clouds in an open sky. On the wooden deck sit a cozy pile of plump floor cushions and folded blankets, a wooden lantern, a wooden tray holding a teapot, two cups, a bowl of berries, and one single pair of binoculars resting flat on the tray. Nothing floats in the sky. Overhead hangs a neat star garland, beside a potted vine and ladder rails. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_32",
+      "output_filename": "page_32_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed miniature garden house scene enclosed inside a neat thick rounded square border with small daisies overlapping the bottom right corner. A charming oversized ceramic teapot house standing on pure flat white unshaded hills with clean simple outlines. The teapot features a rounded arched wooden door, circular window, leafy roof vines, flat stepping stones, two miniature spotted mushroom stools, a small wooden fence, and three plump blooming daisies. One cute simple snail with two short antennae rests peacefully on the teapot spout. Zero extra stray snails, zero dark lines, zero shading on the ground. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_34",
+      "output_filename": "page_34_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed outdoor woodland clearing scene enclosed inside a neat thick rounded square border with clover leaves overlapping the bottom left corner. An open-air forest clearing showing rounded bushes and puffy clouds in an open sky, with no greenhouse roof, no indoor walls, and no glass panes. Centered is a chunky old tree stump cottage with a round arched wooden door, curved stone steps, a miniature wooden lantern, a leaf-cap mailbox, plump spotted mushrooms, clusters of daisies, a winding pebble path, curling ferns, and two cute simple woodland snails resting on flat smooth stones. Zero baskets of bulbs. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_35",
+      "output_filename": "page_35_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed botanical cabinet scene enclosed inside a neat thick rounded square border with berry sprigs overlapping the top left corner. A charming wooden apothecary cabinet with scalloped trim featuring neat shelves holding twelve chunky corked glass bottles with simple single-leaf icons and plain blank labels. Resting on top of the cabinet are a smooth ceramic mortar and pestle, a plump mushroom pincushion, a small rounded balance scale, a cluster of smooth angular crystals, and a potted fern. Zero frogs, zero animals, zero mysterious blobs on plates. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_37",
+      "output_filename": "page_37_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed woodland nook scene enclosed inside a neat thick rounded square border with fern tips overlapping the bottom right corner. A miniature woodland reading nook built inside a curving hollow log with a clean open pure white unshaded interior drawn in simple bold outlines. Inside rest a tiny smooth patchwork quilt, a plump mushroom lamp, and a neat stack of blank books. Outside sit a teacup on a flat acorn cap, smooth stepping stones, clusters of bellflowers, two cheerful butterflies, and thick leafy ferns framing the hollow opening. Zero dark interior shading. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_39",
+      "output_filename": "page_39_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed outdoor woodland clearing scene enclosed inside a neat thick rounded square border with small oak leaves overlapping the bottom left corner. A whimsical garden clearing centered on a giant flat-top polka-dot mushroom table holding a tiny teapot, three small acorn cups, a plate of round hollow berries, and a tiny flower vase. Surrounding the mushroom table are four little round mushroom stools, smooth circular leaf mats, curling fern fronds, plump grass tufts, and smooth stones under an open sky. Zero frogs, zero greenhouse roofs, zero wooden potting tables, zero seed packets. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_40",
+      "output_filename": "page_40_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed evening desk scene enclosed inside a neat thick rounded square border completely enclosing all elements inside the frame. A peaceful evening botanical desk beneath a round window showing a plump crescent moon and puffy clouds. On the desk sit a cluster of smooth crystals, two chunky pillar candles on small saucers with simple teardrop flames, a separate ceramic tea mug with wavy steam lines and no flame inside the mug, a potted blooming flower, a glass jar of dried herb sprigs, an open blank notebook, and a tiny hourglass. A neat star garland hangs cleanly inside the top border. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_42",
+      "output_filename": "page_42_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed sunny meadow picnic scene enclosed inside a neat thick rounded square border with wildflower stems overlapping the bottom right corner. A wide flat picnic blanket decorated with simple crisp unshaded outline stripes (all white open squares, zero filled checkerboard blocks) spread on smooth grass beneath puffy clouds. On the blanket sit an open wicker picnic basket holding hollow berries, a clear pitcher of lemon slices, two chunky mugs, a plate of two croissants and plump strawberries, a wide-brim sunhat with ribbon, and a closed blank book. Large rounded daisies frame the edges. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    },
+    {
+      "page_id": "page_43",
+      "output_filename": "page_43_s202.png",
+      "prompt": "Bold and easy cozy coloring book page, full detailed flower shop interior scene enclosed inside a neat thick rounded square border with rose leaves overlapping the top right corner. Inside a cozy flower shop showing a straight wooden wrapping counter with a wide paper roll holder, three neat ribbon spools, rounded florist shears, and one freshly wrapped plump bouquet of peonies and leafy sprigs. Behind the counter sit wooden shelves holding four ceramic vases bursting with big daisies and tulips, beneath hanging flower garlands along the ceiling beam. A simple round wooden stool rests on clean square shop floor tiles. Zero frogs, zero garden hoses, zero greenhouse bulb baskets. Strictly monochrome black ink coloring page on pure flat white paper (#FFFFFF). Uniform thick solid black marker outlines, all shapes cleanly closed, simple chunky forms, comfortable large open white coloring spaces filling 80 to 85 percent of the frame. Zero color, zero watercolor tint, zero gray tones, zero shading, zero gradients, zero hatching, zero cross-hatching, zero stippling, zero solid black filled areas, zero text, zero letters, zero numbers, zero watermarks.",
+      "width": 1024,
+      "height": 1024,
+      "steps": 16,
+      "seed": 202,
+      "ref_images": []
+    }
+  ]
+}

@@ -6,6 +6,7 @@
 __pycache__/
 .pytest_cache/
 ref-amzon/
+nano_banana3/
 00_SHARED_ASSETS/
 books/*/
 01_BOOKS/*/01_refs/

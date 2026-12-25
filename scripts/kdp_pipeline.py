@@ -345,6 +345,7 @@ def build_interior(
     dpi: int = 600,
     thicken_px: int = 0,
     despeckle_sqmm: float = 0.05,
+    strip_color: bool = False,
     books_root: Path = BOOKS_ROOT,
 ) -> dict:
     book_dir = books_root / book_slug
@@ -375,6 +376,7 @@ def build_interior(
             despeckle_sqmm=despeckle_sqmm,
             thicken_px=thicken_px,
             vectorize=True,
+            strip_color=strip_color,
         )
 
     return build_interior_pdf(
@@ -418,6 +420,7 @@ def main() -> None:
     p_int.add_argument("--dpi", default=600, type=int)
     p_int.add_argument("--thicken-px", default=0, type=int)
     p_int.add_argument("--despeckle-sqmm", default=0.05, type=float)
+    p_int.add_argument("--strip-color", action="store_true")
 
     p_cov = sub.add_parser("build-cover")
     p_cov.add_argument("--book", required=True)
@@ -458,6 +461,7 @@ def main() -> None:
                     dpi=args.dpi,
                     thicken_px=args.thicken_px,
                     despeckle_sqmm=args.despeckle_sqmm,
+                    strip_color=args.strip_color,
                 ),
                 indent=2,
             )

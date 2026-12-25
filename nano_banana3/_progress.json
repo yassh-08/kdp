@@ -1,0 +1,18 @@
+{
+  "status": "running",
+  "total_pages": 50,
+  "completed_count": 6,
+  "current_page": "page_07",
+  "last_event": "generating page_07 (Building the Wooden Garden Trellis)",
+  "consecutive_503": 0,
+  "completed_pages": [
+    "page_01",
+    "page_02",
+    "page_03",
+    "page_04",
+    "page_05",
+    "page_06"
+  ],
+  "failed_pages": [],
+  "updated_at": "2026-12-25T14:27:04.323809+00:00"
+}
